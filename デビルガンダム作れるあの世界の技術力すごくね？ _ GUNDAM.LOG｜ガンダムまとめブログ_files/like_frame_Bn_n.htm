@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<title>like</title>
+</head>
+<body>
+<script type="text/javascript" src="jquery-3.7.1.min_002_Bn_n.js"></script>
+<script>
+(function($) {
+  var blogId = "5539016";
+  var articleId = "60166949";
+
+  $.ajax({
+    url: './like_counts',
+    method: 'GET',
+    cache: false,
+    dataType: 'json',
+  }).done(function(data) {
+    window.parent.postMessage(JSON.stringify(data.like_counts || {}), '*');
+  });
+
+  var num = 0;
+  var post = function(no) {
+    $.ajax({
+      url: './like',
+      method: 'POST',
+      dataType: 'json',
+      data: {
+        no: no,
+        num: num,
+        rkey: "4fe99d06b9fcafd07ba894406843b87c",
+      },
+    }).done(function(data) {
+      num = 0;
+    });
+  };
+
+  var interval = 500;
+  var tid = null;
+  var lastTime = new Date().getTime() - interval;
+  $(window).on('message', function(event) {
+    if (event.originalEvent.origin != "https://gundamlog.com") { return; }
+    var no = event.originalEvent.data;
+    if (tid) clearTimeout(tid);
+    num++;
+    if ((lastTime + interval) <= new Date().getTime()) {
+      lastTime = new Date().getTime();
+      post(no);
+    } else {
+      tid = setTimeout(function() { post(no) }, interval);
+    }
+  });
+})(jQuery);
+</script>
+
+
+</body></html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex,nofollow">
+
+<title>楽天商品</title>
+
+
+<style>
+
+/* ============================================================
+   RESET
+   ============================================================ */
+
+html,
+body {
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    width: 300px;
+
+    height: 250px;
+
+    overflow: hidden;
+
+    background: transparent;
+
+}
+
+
+/* ============================================================
+   ウィジェット全体
+
+   PHP内部で全部消したい場合:
+
+   .gundam-pc-rakuten-livedoor-widget {
+       display: none !important;
+   }
+
+   ============================================================ */
+
+.gundam-pc-rakuten-livedoor-widget {
+
+    display: none;
+
+    position: relative;
+
+    width: 300px;
+
+    height: 250px;
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    background: #fff;
+
+}
+
+
+/* ============================================================
+   リンク
+   ============================================================ */
+
+.gundam-pc-rakuten-livedoor-widget__link {
+
+    display: flex;
+
+    width: 300px;
+
+    height: 250px;
+
+    margin: 0;
+
+    padding: 0;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    background: #fff;
+
+    text-decoration: none;
+
+}
+
+
+/* ============================================================
+   商品画像
+   ============================================================ */
+
+.gundam-pc-rakuten-livedoor-widget__image {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    max-width: 300px;
+
+    max-height: 250px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    object-fit: contain;
+
+    object-position: center center;
+
+}
+
+
+/* ============================================================
+   300px未満の画面
+   ============================================================ */
+
+@media (max-width: 300px) {
+
+    html,
+    body {
+
+        width: 100%;
+
+        height: auto;
+
+        aspect-ratio: 300 / 250;
+
+    }
+
+
+    .gundam-pc-rakuten-livedoor-widget {
+
+        width: 100%;
+
+        height: auto;
+
+        aspect-ratio: 300 / 250;
+
+    }
+
+
+    .gundam-pc-rakuten-livedoor-widget__link {
+
+        width: 100%;
+
+        height: 100%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="gundam-rakuten-widget" class="gundam-pc-rakuten-livedoor-widget" data-pool-count="48" style="display: block;">
+
+    <a id="gundam-rakuten-link" class="gundam-pc-rakuten-livedoor-widget__link" href="https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18532929%2F&amp;rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9" target="_blank" rel="nofollow sponsored noopener noreferrer">
+
+        <img id="gundam-rakuten-image" class="gundam-pc-rakuten-livedoor-widget__image" src="a_data/4573102720528_Bn_n.webp" alt="" decoding="async">
+
+    </a>
+
+</div>
+
+
+<script>
+(function () {
+
+    'use strict';
+
+
+    /* ========================================================
+       商品候補
+       ======================================================== */
+
+    const products =
+        [{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18532929%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0528/4573102720528.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0528/4573102720528.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00r9sv3.d9dxv04b.g00r9sv3.d9dxw96a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4573102591692%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10592109%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_201/4573102591692_ll.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_201/4573102591692_ll.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00rxvr3.d9dxvf82.g00rxvr3.d9dxwfe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill-2%2F4573102589309%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill-2%2Fi%2F10034583%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/8/4573102589309.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/8/4573102589309.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18919437%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1479/4580886841479.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1479/4580886841479.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q4l73.d9dxva9c.g00q4l73.d9dxw575/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprojectcore%2F4531894405115%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fprojectcore%2Fi%2F10030808%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa02/img56973648.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa02/img56973648.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18919406%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1065/4580886851065.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1065/4580886851065.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102589309%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10050150%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/8/4573102589309.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/8/4573102589309.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18919423%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0815/4580886850815.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0815/4580886850815.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00pzxa3.d9dxva98.g00pzxa3.d9dxw4cf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fniki%2F4570117921193%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fniki%2Fi%2F10032082%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/niki/cabinet/ftp15/4570117921193.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/niki/cabinet/ftp15/4570117921193.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00pssb3.d9dxvae5.g00pssb3.d9dxwb51/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhomeshop%2F5902-myz-0427%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/homeshop/cabinet/ado04/5902-myz-0427_1.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/homeshop/cabinet/ado04/5902-myz-0427_1.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00t2xq3.d9dxv4c4.g00t2xq3.d9dxw0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fexicoast02%2Fb072jgtds6%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fexicoast02%2Fi%2F10006012%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/exicoast02/cabinet/bandai3/11345592/imgrc0106896393.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/exicoast02/cabinet/bandai3/11345592/imgrc0106896393.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q5m43.d9dxv4fc.g00q5m43.d9dxw908/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdigitamin%2Fyp102056%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fdigitamin%2Fi%2F10253408%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/digitamin/cabinet/104000/yp102056.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/digitamin/cabinet/104000/yp102056.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qn683.d9dxv7f5.g00qn683.d9dxw7b1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4580886844555%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1336/4580886844555.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1336/4580886844555.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102577306%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10044318%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/7/4573102577306.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/7/4573102577306.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17941396%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6203/4573102616203.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6203/4573102616203.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00pr6b3.d9dxv6ca.g00pr6b3.d9dxw490/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Famiami%2Ffigure-210669%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/amiami/cabinet/images/2026/443/figure-210669.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/amiami/cabinet/images/2026/443/figure-210669.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18919406%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1065/4580886851065.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1065/4580886851065.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00rug63.d9dxv0d7.g00rug63.d9dxw865/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fotakarakan%2F010-65-241208-0064%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fotakarakan%2Fi%2F10139634%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/otakarakan/cabinet/05050461/06090507/fazzka.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/otakarakan/cabinet/05050461/06090507/fazzka.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00r9sv3.d9dxv04b.g00r9sv3.d9dxw96a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4573102604538%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10660996%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_210/4573102604538_ll.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_210/4573102604538_ll.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q4l73.d9dxva9c.g00q4l73.d9dxw575/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprojectcore%2F4531894524076%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fprojectcore%2Fi%2F10064367%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa07/img60654859.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa07/img60654859.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18862598%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3178/4573102723178.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3178/4573102723178.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00rxvr3.d9dxvf82.g00rxvr3.d9dxwfe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill-2%2F4973028506600%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill-2%2Fi%2F10038040%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/10/4973028506600.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/10/4973028506600.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00tvuj3.d9dxvcd4.g00tvuj3.d9dxw13d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmixshop2%2Fhb-figure-box-2p%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fmixshop2%2Fi%2F10000368%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/mixshop2/cabinet/10938934/imgrc0149121652.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/mixshop2/cabinet/10938934/imgrc0149121652.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00t2xq3.d9dxv4c4.g00t2xq3.d9dxw0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fexicoast02%2Fb0dxxsse6k%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fexicoast02%2Fi%2F10006274%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/exicoast02/cabinet/bandai3/11345596/imgrc0108931224.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/exicoast02/cabinet/bandai3/11345596/imgrc0108931224.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q4jm3.d9dxv4ac.g00q4jm3.d9dxw45a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4580886844623%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou98/h-4580886844623.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou98/h-4580886844623.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17884579%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7607/4573102607607.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7607/4573102607607.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00r9sv3.d9dxv04b.g00r9sv3.d9dxw96a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4904810057055%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_661/4904810057055_1.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_661/4904810057055_1.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qgix3.d9dxv5cc.g00qgix3.d9dxwfeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faromacoffee%2Fbd-010-027-034%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aromacoffee/cabinet/14046353/imgrc0121755042.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aromacoffee/cabinet/14046353/imgrc0121755042.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00tf753.d9dxvffa.g00tf753.d9dxwee4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbaton-store%2Fspma-00098%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fbaton-store%2Fi%2F10011352%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/baton-store/cabinet/ir-m-shopimages/ir-m-shopimages55/spma-00098-0.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/baton-store/cabinet/ir-m-shopimages/ir-m-shopimages55/spma-00098-0.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16128802%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8426/4573102578426_1_2.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8426/4573102578426_1_2.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00s0vm3.d9dxv7cb.g00s0vm3.d9dxw549/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbeisia%2F4573102688743%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/beisia/cabinet/miyazawa-mokei/4573102688743_00.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/beisia/cabinet/miyazawa-mokei/4573102688743_00.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00pr6b3.d9dxv6ca.g00pr6b3.d9dxw490/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Famiami%2Ftoy-rbt-9540%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/amiami/cabinet/pb/2026/252/toy-rbt-9540.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/amiami/cabinet/pb/2026/252/toy-rbt-9540.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102615992%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10052227%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/9/4573102615992.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/9/4573102615992.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17740388%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9171/4573102579171.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9171/4573102579171.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qn683.d9dxv7f5.g00qn683.d9dxw7b1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4573102635105%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1001/4573102635105.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1001/4573102635105.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18658194%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4531/4580886844531.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4531/4580886844531.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102558749%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10042816%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/12/4573102558749.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/12/4573102558749.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18658233%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4623/4580886844623.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4623/4580886844623.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102662842%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10058108%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/12/4573102662842.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/12/4573102662842.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qgix3.d9dxv5cc.g00qgix3.d9dxwfeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faromacoffee%2Fbd-010-027-034%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aromacoffee/cabinet/14046353/imgrc0121755042.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aromacoffee/cabinet/14046353/imgrc0121755042.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00u5vi3.d9dxvb32.g00u5vi3.d9dxw926/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fzononetshop%2Fcompass1785023891%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/zononetshop/cabinet/13215726/compass1785023731.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/zononetshop/cabinet/13215726/compass1785023731.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00tf753.d9dxvffa.g00tf753.d9dxwee4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbaton-store%2Fspma-02514%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fbaton-store%2Fi%2F10025575%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/baton-store/cabinet/ir-m-shopimages/ir-m-shopimages43/spma-02509-1.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/baton-store/cabinet/ir-m-shopimages/ir-m-shopimages43/spma-02509-1.jpg?_ex=128x128"},{"source_id":"ranking_566483","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q0723.d9dxv107.g00q0723.d9dxw859/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18898483%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5834/4545784015834.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5834/4545784015834.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00qmqs3.d9dxv0af.g00qmqs3.d9dxwbeb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill%2F4573102615954%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill%2Fi%2F10052224%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/9/4573102615954.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill/cabinet/hob/9/4573102615954.jpg?_ex=128x128"},{"source_id":"ranking_101164_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q4l73.d9dxva9c.g00q4l73.d9dxw575/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprojectcore%2F4531894630036%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fprojectcore%2Fi%2F10071609%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa04/imgrc0066820549.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/projectcore/cabinet/cospa04/imgrc0066820549.jpg?_ex=128x128"},{"source_id":"ranking_207609_tag_1001001","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00q5m43.d9dxv4fc.g00q5m43.d9dxw908/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdigitamin%2Fyp209813%2F\u0026rafcid=wsc_i_ra_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/digitamin/cabinet/210000/yp209813.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/digitamin/cabinet/210000/yp209813.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00uifv3.d9dxv90c.g00uifv3.d9dxw5fb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faurochs%2Fauqcm-21%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Faurochs%2Fi%2F10000001%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aurochs/cabinet/biiino/item/imgrc0108651541.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/aurochs/cabinet/biiino/item/imgrc0108651541.jpg?_ex=128x128"},{"source_id":"keyword_gundam_plactic_model","affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/g00rxvr3.d9dxvf82.g00rxvr3.d9dxwfe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenbill-2%2F4973028736984%2F\u0026m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenbill-2%2Fi%2F10028264%2F\u0026rafcid=wsc_i_is_573833ff-8e14-4b5f-beaa-cd6feb1756b9","image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/7/4973028736984.jpg?_ex=300x300","original_image_url":"https://thumbnail.image.rakuten.co.jp/@0_mall/kenbill-2/cabinet/hob/7/4973028736984.jpg?_ex=128x128"}];
+
+
+    const widget =
+        document.getElementById(
+            'gundam-rakuten-widget'
+        );
+
+
+    const link =
+        document.getElementById(
+            'gundam-rakuten-link'
+        );
+
+
+    const image =
+        document.getElementById(
+            'gundam-rakuten-image'
+        );
+
+
+    if (
+        !widget
+        ||
+        !link
+        ||
+        !image
+        ||
+        !Array.isArray(products)
+        ||
+        products.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    /* ========================================================
+       許容する縦横比
+
+       width / height
+
+       0.50未満:
+       極端な縦長
+
+       2.00超:
+       極端な横長
+
+       通常の商品写真
+       1:1
+       4:3
+       3:4
+       程度は許可
+       ======================================================== */
+
+    const MIN_ASPECT_RATIO = 0.50;
+
+    const MAX_ASPECT_RATIO = 2.00;
+
+
+    /* ========================================================
+       画像読み込みタイムアウト
+
+       8秒以上反応しない画像は失敗扱い
+       ======================================================== */
+
+    const IMAGE_TIMEOUT_MS = 8000;
+
+
+    /* ========================================================
+       現在の候補位置
+       ======================================================== */
+
+    let currentIndex = 0;
+
+
+    /* ========================================================
+       画像URLを検査
+       ======================================================== */
+
+    function testImage(url) {
+
+        return new Promise(function (resolve) {
+
+            if (!url) {
+
+                resolve({
+                    ok: false
+                });
+
+                return;
+
+            }
+
+
+            const test =
+                new Image();
+
+
+            let finished = false;
+
+
+            const timer =
+                window.setTimeout(
+                    function () {
+
+                        if (finished) {
+                            return;
+                        }
+
+                        finished = true;
+
+                        test.onload = null;
+
+                        test.onerror = null;
+
+                        resolve({
+                            ok: false
+                        });
+
+                    },
+                    IMAGE_TIMEOUT_MS
+                );
+
+
+            test.onload =
+                function () {
+
+                    if (finished) {
+                        return;
+                    }
+
+
+                    finished = true;
+
+                    window.clearTimeout(timer);
+
+
+                    const width =
+                        test.naturalWidth || 0;
+
+
+                    const height =
+                        test.naturalHeight || 0;
+
+
+                    if (
+                        width <= 0
+                        ||
+                        height <= 0
+                    ) {
+
+                        resolve({
+                            ok: false
+                        });
+
+                        return;
+
+                    }
+
+
+                    const ratio =
+                        width / height;
+
+
+                    /*
+                     * 極端な縦横比を除外
+                     */
+
+                    if (
+                        ratio < MIN_ASPECT_RATIO
+                        ||
+                        ratio > MAX_ASPECT_RATIO
+                    ) {
+
+                        resolve({
+
+                            ok: false,
+
+                            badRatio: true,
+
+                            width: width,
+
+                            height: height,
+
+                            ratio: ratio
+
+                        });
+
+                        return;
+
+                    }
+
+
+                    resolve({
+
+                        ok: true,
+
+                        url: url,
+
+                        width: width,
+
+                        height: height,
+
+                        ratio: ratio
+
+                    });
+
+                };
+
+
+            test.onerror =
+                function () {
+
+                    if (finished) {
+                        return;
+                    }
+
+
+                    finished = true;
+
+                    window.clearTimeout(timer);
+
+
+                    resolve({
+                        ok: false
+                    });
+
+                };
+
+
+            test.src = url;
+
+        });
+
+    }
+
+
+    /* ========================================================
+       1商品を検査
+       ======================================================== */
+
+    async function testProduct(product) {
+
+        if (
+            !product
+            ||
+            !product.affiliate_url
+        ) {
+
+            return null;
+
+        }
+
+
+        /*
+         * まず300px版
+         */
+
+        if (product.image_url) {
+
+            const result =
+                await testImage(
+                    product.image_url
+                );
+
+
+            if (result.ok) {
+
+                return {
+
+                    product: product,
+
+                    imageUrl:
+                        product.image_url
+
+                };
+
+            }
+
+        }
+
+
+        /*
+         * 300px版が失敗した場合だけ
+         * 元画像URLを試す
+         */
+
+        if (
+            product.original_image_url
+            &&
+            product.original_image_url
+                !== product.image_url
+        ) {
+
+            const fallbackResult =
+                await testImage(
+                    product.original_image_url
+                );
+
+
+            if (fallbackResult.ok) {
+
+                return {
+
+                    product: product,
+
+                    imageUrl:
+                        product.original_image_url
+
+                };
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    /* ========================================================
+       正常な商品が見つかるまで再抽選
+       ======================================================== */
+
+    async function findValidProduct() {
+
+        while (
+            currentIndex
+            <
+            products.length
+        ) {
+
+            const product =
+                products[currentIndex];
+
+
+            currentIndex++;
+
+
+            const valid =
+                await testProduct(
+                    product
+                );
+
+
+            if (valid) {
+
+                return valid;
+
+            }
+
+        }
+
+
+        return null;
+
+    }
+
+
+    /* ========================================================
+       表示
+       ======================================================== */
+
+    async function startWidget() {
+
+        const valid =
+            await findValidProduct();
+
+
+        /*
+         * 最大48商品すべて失敗
+         */
+
+        if (!valid) {
+
+            widget.style.display =
+                'none';
+
+
+            /*
+             * ライブドア側で
+             * iframe自体を消したい場合の通知
+             */
+
+            try {
+
+                window.parent.postMessage(
+
+                    {
+                        type:
+                            'gundam-rakuten-widget-empty'
+                    },
+
+                    '*'
+
+                );
+
+            } catch (e) {
+            }
+
+
+            return;
+
+        }
+
+
+        /*
+         * リンク設定
+         */
+
+        link.href =
+            valid.product.affiliate_url;
+
+
+        /*
+         * 画像設定
+         */
+
+        image.src =
+            valid.imageUrl;
+
+
+        /*
+         * alt文字は表示しない
+         */
+
+        image.alt = '';
+
+
+        /*
+         * 画像が実表示時に突然失敗した場合も
+         * 次の商品へ再抽選
+         */
+
+        image.onerror =
+            async function () {
+
+                image.onerror = null;
+
+
+                widget.style.display =
+                    'none';
+
+
+                const next =
+                    await findValidProduct();
+
+
+                if (!next) {
+
+                    try {
+
+                        window.parent.postMessage(
+
+                            {
+                                type:
+                                    'gundam-rakuten-widget-empty'
+                            },
+
+                            '*'
+
+                        );
+
+                    } catch (e) {
+                    }
+
+
+                    return;
+
+                }
+
+
+                link.href =
+                    next.product.affiliate_url;
+
+
+                image.src =
+                    next.imageUrl;
+
+
+                image.alt = '';
+
+
+                /*
+                 * 再度失敗した場合にも
+                 * 同じ処理を使えるよう戻す
+                 */
+
+                image.onerror =
+                    arguments.callee;
+
+
+                widget.style.display =
+                    'block';
+
+            };
+
+
+        /*
+         * 検査済み商品のみ表示
+         */
+
+        widget.style.display =
+            'block';
+
+    }
+
+
+    startWidget();
+
+
+})();
+</script>
+
+
+
+
+</body></html>
