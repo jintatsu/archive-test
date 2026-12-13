@@ -1,0 +1,1348 @@
+/* ==================================================
+   GUNDAM.LOG ARCHIVE
+   長期保存版デザイン
+   水色 + グレー / 1カラム
+   ================================================== */
+
+
+/* ---------- 全体 ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #eaf1f5 !important;
+}
+
+body {
+    margin: 0 !important;
+    padding: 32px 16px 60px !important;
+
+    background: #eaf1f5 !important;
+    color: #263238 !important;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Yu Gothic",
+        "YuGothic",
+        "Meiryo",
+        sans-serif !important;
+
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+}
+
+
+/* ---------- 元ブログの基本レイアウトを解除 ---------- */
+
+#wrapper,
+#container,
+#content,
+#main,
+#main-inner {
+    float: none !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+    outline: none !important;
+
+    background: transparent !important;
+}
+
+
+/* ---------- メイン記事 ---------- */
+
+#main {
+    max-width: 960px !important;
+    margin: 0 auto !important;
+}
+
+#main-inner {
+    position: relative !important;
+
+    padding: 42px 52px 60px !important;
+
+    background: #ffffff !important;
+
+    border: none !important;
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 2px 14px rgba(60, 90, 110, 0.12) !important;
+}
+
+
+/* ---------- 保存版ラベル ---------- */
+
+#main-inner::before {
+    content: "GUNDAM.LOG  ARCHIVE";
+
+    display: block;
+
+    margin: 0 0 28px !important;
+    padding: 9px 14px !important;
+
+    background: #dceef7 !important;
+    color: #466575 !important;
+
+    border: none !important;
+    border-radius: 6px !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+}
+
+
+/* ==================================================
+   不要な旧サイト要素
+   ================================================== */
+
+
+/* 旧ヘッダー */
+
+#banner,
+#blog-header {
+    display: none !important;
+}
+
+
+/* 上部メニュー */
+
+.mber {
+    display: none !important;
+}
+
+
+/* 他サイトRSS */
+
+.top-rss-wrapk,
+.top-rss-column {
+    display: none !important;
+}
+
+
+/* サイドバー */
+
+#sidebar,
+#sidebar-inner {
+    display: none !important;
+}
+
+
+/* 右側固定ナビ */
+
+.side-navi {
+    display: none !important;
+}
+
+
+/* 旧フッター */
+
+#blog-footer {
+    display: none !important;
+}
+
+
+/* 関連記事 */
+
+.related-articles {
+    display: none !important;
+}
+
+
+/* 前後記事 */
+
+.pager,
+.article-pager-type2 {
+    display: none !important;
+}
+
+
+/* コメント投稿フォーム */
+
+#commentffff,
+#comment-form-outer,
+#comment-form {
+    display: none !important;
+}
+
+
+/* コメントの動的読み込みボタン */
+
+#ld_blog_article_comment_pager {
+    display: none !important;
+}
+
+
+/* ==================================================
+   広告
+   ================================================== */
+
+.adsbygoogle,
+.adsmid,
+.in-admid,
+.ad-center,
+.ad,
+.ads,
+.advertisement,
+.advertise,
+[id*="google_ads"],
+[class*="google_ads"],
+[id*="ad-"],
+[class*="ad-"] {
+    display: none !important;
+}
+
+
+/* 「スポンサードリンク」の文字 */
+
+.article-body-inner > span[style*="font-size: 11px"],
+.article-body-more > span[style*="font-size: 11px"] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   記事タイトル
+   ================================================== */
+
+.article-title {
+    margin: 0 0 16px !important;
+    padding: 0 0 18px !important;
+
+    color: #263b46 !important;
+    background: transparent !important;
+
+    border: none !important;
+    border-bottom: 3px solid #9bc9df !important;
+
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* 投稿日など */
+
+.posted {
+    margin: 0 0 38px !important;
+    padding: 0 !important;
+
+    color: #82939c !important;
+    background: transparent !important;
+
+    border: none !important;
+
+    font-size: 13px !important;
+}
+
+
+/* ==================================================
+   記事本文
+   ================================================== */
+
+.article-body,
+.article-body-inner,
+.article-body-more {
+    width: auto !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    outline: none !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ---------- レス番号・日時 ---------- */
+
+.res_name {
+    margin: 20px 0 5px !important;
+    padding: 0 !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+
+/*
+   元HTMLには緑や灰色のインライン指定があるため、
+   レス番号・日時だけ保存版カラーに統一
+*/
+
+.res_name span,
+.res_name span span {
+    color: #78909c !important;
+}
+
+
+/* ---------- レス本文 ---------- */
+
+.t_b {
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 0 0 14px !important;
+    padding: 12px 16px !important;
+
+    background: #f7fafc !important;
+
+    border: none !important;
+    border-left: 4px solid #b7d9e8 !important;
+
+    border-radius: 3px !important;
+
+    font-size: 17px !important;
+    line-height: 1.85 !important;
+
+    box-shadow: none !important;
+}
+
+
+/*
+   レス本文中の赤・青などの文字色は
+   元記事の情報として残す
+*/
+
+
+/* ---------- 引用 ---------- */
+
+.t_b a {
+    text-decoration: none !important;
+}
+
+.t_b a:hover {
+    text-decoration: underline !important;
+}
+
+
+/* ==================================================
+   画像
+   ================================================== */
+
+.article-body img,
+.article-body-more img {
+    display: block !important;
+
+    max-width: 100% !important;
+    height: auto !important;
+
+    margin: 14px 0 18px !important;
+
+    border: none !important;
+    border-radius: 4px !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ==================================================
+   リンク
+   ================================================== */
+
+a {
+    color: #287da4;
+    overflow-wrap: anywhere;
+}
+
+a:hover {
+    color: #175b78;
+}
+
+
+/* ==================================================
+   コメント
+   ================================================== */
+
+.comment-xbox {
+    margin: 60px 0 0 !important;
+    padding: 34px 0 0 !important;
+
+    border: none !important;
+    border-top: 2px solid #b9d6e4 !important;
+
+    background: transparent !important;
+}
+
+
+/* コメント一覧見出し */
+
+.cometitle,
+#comments-list > h3 {
+    margin: 0 0 24px !important;
+    padding: 12px 16px !important;
+
+    color: #405c69 !important;
+    background: #e5f2f8 !important;
+
+    border: none !important;
+    border-radius: 5px !important;
+
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+
+/* コメントリスト */
+
+#ld_blog_article_comment_entries,
+#ld_blog_article_comment_entries ul,
+#ld_blog_article_comment_entries li {
+    list-style: none !important;
+}
+
+
+/* コメント1件 */
+
+.comment-set {
+    margin: 0 0 14px !important;
+    padding: 16px 18px !important;
+
+    background: #f3f6f8 !important;
+
+    border: none !important;
+    border-left: 3px solid #b7ccd6 !important;
+
+    border-radius: 4px !important;
+
+    box-shadow: none !important;
+}
+
+
+/* コメント投稿者 */
+
+.comment-author {
+    margin: 0 0 2px !important;
+
+    color: #526d79 !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+
+/* コメント日時 */
+
+.comment-date {
+    color: #8b9ba3 !important;
+
+    font-size: 12px !important;
+}
+
+
+/* コメント本文 */
+
+.comment-body {
+    margin: 9px 0 0 !important;
+
+    color: #30383c !important;
+
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+}
+
+
+/* 返信ボタンなど動かない要素 */
+
+.comment-reaction,
+.toggle-reply-form {
+    display: none !important;
+}
+
+
+/* ==================================================
+   古い装飾を強制解除
+   ================================================== */
+
+#main,
+#main-inner,
+.article,
+.article-inner,
+.article-body,
+.article-body-inner,
+.article-body-more,
+.res_name,
+.t_b {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+}
+
+
+/* 本文ボックスの左水色線だけ戻す */
+
+.t_b {
+    border-left:
+        4px solid #b7d9e8 !important;
+}
+
+
+/* ==================================================
+   スマートフォン
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    #main {
+        width: 100% !important;
+    }
+
+    #main-inner {
+        padding: 25px 16px 45px !important;
+
+        border-radius: 0 !important;
+
+        box-shadow: none !important;
+    }
+
+    #main-inner::before {
+        margin-bottom: 22px !important;
+    }
+
+    .article-title {
+        font-size: 23px !important;
+    }
+
+    .t_b {
+        padding: 10px 12px !important;
+
+        font-size: 17px !important;
+    }
+
+    .comment-set {
+        padding: 13px !important;
+    }
+}
+
+
+
+
+/* 日付の濃い背景を消す */
+
+.datebody,
+.date {
+    background: transparent !important;
+    color: #78909c !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.date {
+    padding: 0 !important;
+    margin: 0 0 14px !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+}
+
+
+/* 記事左右の線を消す */
+
+.article,
+.first-article {
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+}
+
+
+/* 念のため記事内部の左右線も解除 */
+
+.article-body,
+.article-body-inner,
+.article-body-more,
+#main,
+#main-inner {
+    border-left: none !important;
+    border-right: none !important;
+}
+
+
+
+/* ========================================
+   記事下のRSS・アフィリエイトを削除
+   ======================================== */
+
+
+/* 記事下 RSS */
+#kijisita_rss2,
+#kijisita_rss2 .over,
+#kijisita_rss2 iframe {
+    display: none !important;
+}
+
+
+/* だめぽアンテナ・文字RSS */
+iframe[src*="damepo.html"] {
+    display: none !important;
+}
+
+
+/* 楽天アフィリエイト・ダブルウィジェット */
+.gundam-double-rakuten-widget-wrap,
+.gundam-double-rakuten-widget-frame {
+    display: none !important;
+}
+
+
+/* 記事本文内にある別の楽天ウィジェットも削除 */
+#rakuten-kijisita-widget-gazo-block,
+#rakuten-kijisita-widget-gazo-frame,
+.rakuten-kijisita-widget-gazo {
+    display: none !important;
+}
+
+
+
+/* コメント欄の注意書きを非表示 */
+
+.cbox,
+.cyuui {
+    display: none !important;
+}
+
+
+
+
+/* レス本文の背景色をなくす */
+.t_b {
+    background: transparent !important;
+}
+
+
+/* 名前欄とレス本文の間隔を約1/3に縮める */
+.res_name {
+    margin-top: 0px !important;
+    margin-bottom: 1px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.t_b {
+    margin-top: 0 !important;
+    margin-bottom: 0px !important;
+    padding-top: 1px !important;
+    padding-bottom: 0px !important;
+}
+
+
+
+.t_b {
+    border-left: none !important;
+}
+
+/* ==================================================
+   コメント欄・ライブドア風保存版
+   ================================================== */
+
+
+/* コメントリスト全体 */
+
+#ld_blog_article_comment_entries,
+#ld_blog_article_comment_entries ul,
+#ld_blog_article_comment_entries li {
+    list-style: none !important;
+}
+
+
+/* コメント内部のリスト余白を解除 */
+
+#ld_blog_article_comment_entries,
+.comment-info {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* ==================================================
+   通常コメント
+   ================================================== */
+
+#ld_blog_article_comment_entries .comment-set {
+    position: relative !important;
+
+    display: block !important;
+
+    margin: 0 !important;
+    padding: 10px 4px 12px 4px !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    border-bottom: 1px solid #edf0f2 !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+
+/* ==================================================
+   投稿者名
+   ================================================== */
+
+#ld_blog_article_comment_entries .comment-author {
+    margin: 0 !important;
+    padding: 0 150px 0 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    color: #16832b !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+}
+
+
+/* ==================================================
+   投稿日時を右上へ
+   ================================================== */
+
+#ld_blog_article_comment_entries .comment-date {
+    position: absolute !important;
+
+    top: 9px !important;
+    right: 4px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    color: #7f898e !important;
+
+    font-size: 11px !important;
+    font-weight: normal !important;
+    line-height: 1.5 !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* ==================================================
+   コメント本文
+   ================================================== */
+
+#ld_blog_article_comment_entries .comment-body {
+    margin: 5px 0 0 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    color: #30383c !important;
+
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+}
+
+
+/* アンカー */
+
+#ld_blog_article_comment_entries .comment-body a {
+    color: #285c8e !important;
+    text-decoration: underline !important;
+}
+
+
+/* ==================================================
+   返信コメント
+   少し右へ寄せて、薄い灰色
+   ================================================== */
+
+#ld_blog_article_comment_entries .comment-reply-list {
+    margin: 7px 0 8px 18px !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+}
+
+
+/* 返信した側だけ薄い灰色 */
+
+#ld_blog_article_comment_entries .comment-set.reply {
+    margin: 0 !important;
+    padding: 9px 4px 11px 4px !important;
+
+    background: #f7f8f9 !important;
+
+    border: none !important;
+    border-bottom: 1px solid #edf0f2 !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+
+/* 返信の左線は付けない */
+
+#ld_blog_article_comment_entries .comment-set.reply {
+    border-left: none !important;
+}
+
+
+/* ==================================================
+   返信ボタン・ハートなど
+   保存版では不要なので非表示
+   ================================================== */
+
+.comment-reaction,
+.toggle-reply-form,
+.comment-like,
+.comment-like-count,
+.comment-blogger-liked {
+    display: none !important;
+}
+
+
+/* ==================================================
+   スマートフォン
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    #ld_blog_article_comment_entries .comment-author {
+        padding-right: 0 !important;
+    }
+
+    #ld_blog_article_comment_entries .comment-date {
+        position: static !important;
+
+        display: block !important;
+
+        margin-top: 1px !important;
+
+        text-align: right !important;
+    }
+
+    #ld_blog_article_comment_entries .comment-reply-list {
+        margin-left: 10px !important;
+    }
+
+}
+
+
+
+/* ==================================================
+   貼り付けCSS寄せ
+   全体背景・記事枠・本文文字
+   ================================================== */
+
+
+/* ---------- ページ全体 ---------- */
+
+html {
+    background: #d9dadd !important;
+}
+
+body {
+    margin: 0 !important;
+    padding: 26px 16px 35px !important;
+
+    background: #d9dadd !important;
+    color: #303238 !important;
+
+    font-family:
+        "Helvetica Neue",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif !important;
+
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+
+/* ---------- ブログ全体の外枠 ---------- */
+
+#main {
+    width: 940px !important;
+    max-width: calc(100% - 32px) !important;
+
+    margin: 0 auto !important;
+
+    background: transparent !important;
+}
+
+
+/* メインコンテンツの灰色部分 */
+
+#main-inner {
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 26px 32px 45px !important;
+
+    background: #eceef0 !important;
+
+    border: 1px solid #d1d3d6 !important;
+    border-radius: 8px !important;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.045) !important;
+}
+
+
+/* ---------- ARCHIVE表示 ---------- */
+
+#main-inner::before {
+    margin: 0 0 22px !important;
+    padding: 8px 12px !important;
+
+    background: #f4f5f6 !important;
+    color: #555b62 !important;
+
+    border: 1px solid #dedfe2 !important;
+    border-radius: 4px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+
+/* ==================================================
+   記事カード
+   ================================================== */
+
+.article {
+    margin: 0 0 24px !important;
+    padding: 28px 30px 32px !important;
+
+    background: #f9f9fa !important;
+
+    border: 1px solid #e2e3e6 !important;
+    border-radius: 7px !important;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.018) !important;
+}
+
+
+/* ==================================================
+   記事タイトル
+   ================================================== */
+
+.article-title {
+    margin: 0 0 10px !important;
+    padding: 5px 0 15px !important;
+
+    background: transparent !important;
+
+    color: #303238 !important;
+
+    border: none !important;
+    border-bottom: 1px solid #e1e2e5 !important;
+
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.015em !important;
+    line-height: 1.5 !important;
+}
+
+
+/* 投稿日など */
+
+.date,
+.posted {
+    color: #898c91 !important;
+
+    font-size: 12px !important;
+    font-weight: normal !important;
+}
+
+
+/* ==================================================
+   記事本文
+   ================================================== */
+
+.article-body,
+.article-body-inner,
+.article-body-more {
+    background: transparent !important;
+
+    color: #292b30 !important;
+
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+}
+
+
+/* ==================================================
+   掲示板レス・名前欄
+   ================================================== */
+
+.res_name {
+    margin: 0 0 2px 0 !important;
+    padding: 0 0 0 10px !important;
+
+    color: #565a60 !important;
+
+    font-size: 13px !important;
+    font-weight: normal !important;
+    line-height: 1.5 !important;
+}
+
+
+/* 現在の保存版CSSで設定している名前色も上書き */
+
+.res_name span,
+.res_name span span {
+    color: #565a60 !important;
+}
+
+
+/* ==================================================
+   レス本文
+   ================================================== */
+
+.t_b {
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 2px 16px 12px 5px !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    color: #4f4f4f !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+
+    box-shadow: none !important;
+}
+
+
+/* 通常レス本文がある場合 */
+
+.res_body {
+    margin: 2px 16px 12px 5px !important;
+    padding: 0 !important;
+
+    color: #292c30 !important;
+
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+
+    border: none !important;
+}
+
+
+/* ==================================================
+   記事内リンク
+   ================================================== */
+
+.article-body a,
+.article-body-inner a,
+.article-body-more a {
+    color: #a13b3b;
+    text-decoration: none;
+}
+
+.article-body a:hover,
+.article-body-inner a:hover,
+.article-body-more a:hover {
+    color: #303238;
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   記事画像
+   ================================================== */
+
+.article-body img,
+.article-body-more img {
+    max-width: 100% !important;
+    height: auto !important;
+
+    margin-top: 18px !important;
+    margin-bottom: 18px !important;
+
+    border-radius: 4px !important;
+}
+
+
+/* ==================================================
+   スマートフォン
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px 8px 18px !important;
+        background: #d9dadd !important;
+    }
+
+    #main {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #main-inner {
+        padding: 15px 12px 28px !important;
+
+        border-radius: 5px !important;
+        box-shadow: none !important;
+    }
+
+    .article {
+        padding: 19px 15px 23px !important;
+        margin-bottom: 14px !important;
+
+        border-radius: 5px !important;
+    }
+
+    .article-title {
+        font-size: 20px !important;
+    }
+
+    .article-body,
+    .article-body-inner,
+    .article-body-more {
+        font-size: 14px !important;
+    }
+
+    .t_b,
+    .res_body {
+        margin-right: 3px !important;
+
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+    }
+}
+
+
+
+/* コメント本文だけ薄い灰色で囲む */
+
+#ld_blog_article_comment_entries .comment-body {
+    margin-top: 5px !important;
+    padding: 4px 6px !important;
+
+    background: #F5F6F7 !important;
+
+    border: none !important;
+    border-radius: 2px !important;
+}
+
+
+/* 名前欄・日時には背景を付けない */
+
+#ld_blog_article_comment_entries .comment-author,
+#ld_blog_article_comment_entries .comment-date {
+    background: transparent !important;
+}
+
+/* ========================================
+   コメント表示をスクショに近づける
+   ======================================== */
+
+
+/* 名前欄 */
+
+#ld_blog_article_comment_entries .comment-author {
+    color: #17862a !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* 日時 */
+
+#ld_blog_article_comment_entries .comment-date {
+    color: #777b80 !important;
+
+    font-size: 10px !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+}
+
+
+/* コメント本文のみ薄い灰色 */
+
+#ld_blog_article_comment_entries .comment-body {
+    margin: 5px 0 0 0 !important;
+
+    padding: 16px 18px !important;
+
+    background: #f7f7f7 !important;
+
+    color: #111111 !important;
+
+    font-size: 17px !important;
+    font-weight: normal !important;
+
+    line-height: 1.55 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* コメント1件ごとの間隔 */
+
+#ld_blog_article_comment_entries .comment-set {
+    margin-bottom: 10px !important;
+}
+
+
+/* コメント内リンク */
+
+#ld_blog_article_comment_entries .comment-body a {
+    color: #264f78 !important;
+    text-decoration: underline !important;
+}
+
+
+
+
+/* ========================================
+   コメント見出し・位置調整
+   ======================================== */
+
+
+/* 1. 「コメント一覧」を小さく・白背景・黒文字に */
+
+.cometitle,
+#comments-list > h3 {
+    margin: 0 0 14px !important;
+    padding: 6px 8px !important;
+
+    background: #ffffff !important;
+    color: #303238 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+
+/* 2. コメント欄全体を少し左へ */
+
+.comment-xbox,
+#comments-list {
+    margin-left: -12px !important;
+}
+
+
+
+
+
+/* 記事本文をもう少し白くする */
+
+.article,
+.article-body,
+.article-body-inner,
+.article-body-more {
+    background: #fcfcfc !important;
+}
+
+
+/* コメント本文をもう少し白くする */
+
+#ld_blog_article_comment_entries .comment-body {
+    background: #fafafa !important;
+}
+
+
+/* ========================================
+   コメント一覧 見出し
+   ブログ全体に合わせた落ち着いたデザイン
+   ======================================== */
+
+.cometitle,
+#comments-list > h3 {
+    margin: 0 0 16px !important;
+    padding: 7px 10px 7px 12px !important;
+
+    background: #f5f6f7 !important;
+    color: #3b3f44 !important;
+
+    border: none !important;
+    border-left: 3px solid #9da4aa !important;
+    border-bottom: 1px solid #e4e6e8 !important;
+
+    border-radius: 2px !important;
+
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+
+    letter-spacing: 0.02em !important;
+    box-shadow: none !important;
+}
+
+
+
+
+/* ブログタイトル */
+
+#main-inner::before {
+    background: #002855 !important;
+    color: #ffffff !important;
+
+    border: none !important;
+}
+
+
+/* コメント一覧をブログタイトルと統一 */
+
+.cometitle,
+#comments-list > h3 {
+    background: #002855 !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 2px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+
+    padding: 8px 12px !important;
+}
