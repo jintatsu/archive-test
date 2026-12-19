@@ -1346,3 +1346,508 @@ body {
 
     padding: 8px 12px !important;
 }
+
+/* ===== CONVERTER COMMENT THREADING START ===== */
+
+/* 通常の本文文字を少し濃くする。元記事の色付き文字は個別指定を優先 */
+.article-body,
+.article-body-inner,
+.article-body-more {
+    color: #202020 !important;
+}
+.t_b,
+.res_body {
+    color: #202020 !important;
+}
+#ld_blog_article_comment_entries .comment-body {
+    color: #151515 !important;
+}
+
+/* コメント返信：名前・日時は背景なし、本文だけ既存の薄い灰色背景を使う */
+#ld_blog_article_comment_entries .comment-set.reply {
+    background: transparent !important;
+    border-left: none !important;
+    box-shadow: none !important;
+}
+
+/* 返信の深さ。深くなりすぎても72pxで止める */
+#ld_blog_article_comment_entries .comment-set.comment-depth-1 {
+    margin-left: 18px !important;
+}
+#ld_blog_article_comment_entries .comment-set.comment-depth-2 {
+    margin-left: 36px !important;
+}
+#ld_blog_article_comment_entries .comment-set.comment-depth-3 {
+    margin-left: 54px !important;
+}
+#ld_blog_article_comment_entries .comment-set.comment-depth-4 {
+    margin-left: 72px !important;
+}
+
+/* 返信先を復元できないコメント */
+.comment-orphan-label {
+    margin: 4px 6px 0 !important;
+    color: #8b8f94 !important;
+    font-size: 10px !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+}
+
+/* コメント件数表示 */
+.comment-page-info {
+    margin: -7px 0 14px 2px !important;
+    color: #777c82 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+/* 静的ページ送り：中央表示・スマホでも読みやすい大きさ */
+.comment-pagination {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px 14px !important;
+    margin: 20px 0 !important;
+    padding: 12px 8px !important;
+    border-top: 1px solid #e1e3e5 !important;
+    border-bottom: 1px solid #e1e3e5 !important;
+    color: #646a70 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+.comment-pagination a {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+.comment-pagination .comment-page-status {
+    font-size: 14px !important;
+    white-space: nowrap !important;
+}
+.comment-pagination a,
+.comment-back-link a,
+.comments-only .article-title a {
+    color: #365f87 !important;
+    text-decoration: underline !important;
+}
+.comment-pagination .comment-page-status {
+    color: #7d8287 !important;
+}
+
+.comment-back-link {
+    margin: 0 0 15px !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+/* X / Twitter保存リンク：変換元CSSが古くても必ず灰色枠にする */
+.x-archive-link {
+    display: inline-block !important;
+    max-width: 100% !important;
+    margin: 8px 0 14px !important;
+    padding: 8px 10px !important;
+    background: #f5f6f7 !important;
+    border: 1px solid #d9dde1 !important;
+    border-radius: 3px !important;
+    color: #4b5055 !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+.x-archive-link strong {
+    color: #3f4449 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+.x-archive-link a {
+    color: #6b737a !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+    text-decoration: underline !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* 記事ページからコメント専用ページへ移る主リンク */
+.comment-all-wrap {
+    margin: 28px 0 12px !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+.comment-all-link {
+    display: inline-block !important;
+    max-width: 100% !important;
+    padding: 14px 28px !important;
+    background: #002855 !important;
+    color: #ffffff !important;
+    border: 2px solid #002855 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 6px rgba(0, 40, 85, 0.18) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
+.comment-all-link:hover {
+    background: #163f69 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+.comment-all-count {
+    margin-left: 4px !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+    opacity: 0.9 !important;
+}
+
+/* 分割コメントページから全件表示ページへ移るボタン */
+.comment-full-wrap {
+    margin: 12px 0 22px !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+.comment-full-link {
+    display: inline-block !important;
+    max-width: 100% !important;
+    padding: 11px 26px !important;
+    background: #ffffff !important;
+    color: #002855 !important;
+    border: 2px solid #002855 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 5px rgba(0, 40, 85, 0.10) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
+.comment-full-link:hover {
+    background: #f3f6f9 !important;
+    color: #002855 !important;
+    text-decoration: none !important;
+}
+.comment-full-count {
+    margin-left: 4px !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+    opacity: 0.92 !important;
+}
+
+/* コメント専用ページは本文カードを作らずコメント中心にする */
+.comments-only .comment-xbox {
+    margin-top: 18px !important;
+    padding-top: 0 !important;
+}
+.comments-only .article-title {
+    margin-bottom: 10px !important;
+}
+
+/* 記事画像：外部画像が削除されても大きな空白を残さない */
+.archive-image-slot {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 14px 0 18px !important;
+    padding: 0 !important;
+}
+.archive-image-slot > .archive-content-image {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+}
+.archive-image-placeholder {
+    display: none !important;
+}
+.archive-image-slot.is-missing {
+    width: min(100%, 520px) !important;
+    margin: 14px 0 18px !important;
+}
+.archive-image-slot.is-missing > .archive-content-image {
+    display: none !important;
+}
+.archive-image-slot.is-missing > .archive-image-placeholder {
+    display: flex !important;
+    min-height: 92px !important;
+    padding: 16px 18px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    background: #f3f4f5 !important;
+    border: 1px solid #d7dade !important;
+    border-radius: 4px !important;
+    color: #777d82 !important;
+    text-align: center !important;
+    box-shadow: none !important;
+}
+.archive-noimage-label {
+    color: #686e73 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.08em !important;
+}
+.archive-noimage-text {
+    color: #8a8f94 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+}
+
+/* コメント専用ページ：記事タイトル直下の件数見出し */
+.comments-only-heading {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 14px auto 26px !important;
+    padding: 10px 30px !important;
+    background: #002855 !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 6px rgba(0, 40, 85, 0.14) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0.03em !important;
+    text-align: center !important;
+}
+
+@media (max-width: 700px) {
+    .comment-all-link {
+        width: 100% !important;
+        padding: 12px 10px !important;
+        font-size: 16px !important;
+        line-height: 1.45 !important;
+    }
+    .comment-all-count {
+        font-size: 13px !important;
+    }
+    .comment-full-link {
+        width: 100% !important;
+        padding: 11px 8px !important;
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+    }
+    .comment-full-count {
+        font-size: 12px !important;
+    }
+    .comments-only-heading {
+        width: 100% !important;
+        margin: 12px auto 20px !important;
+        padding: 9px 10px !important;
+        font-size: 16px !important;
+    }
+    .comment-pagination {
+        gap: 7px 10px !important;
+        padding: 10px 4px !important;
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+    }
+    .comment-pagination a {
+        font-size: 13px !important;
+    }
+    .comment-pagination .comment-page-status {
+        font-size: 12px !important;
+    }
+    .archive-image-slot.is-missing {
+        width: 100% !important;
+    }
+    .archive-image-slot.is-missing > .archive-image-placeholder {
+        min-height: 74px !important;
+        padding: 12px 10px !important;
+    }
+    .archive-noimage-label {
+        font-size: 13px !important;
+    }
+
+    #ld_blog_article_comment_entries .comment-set.comment-depth-1 {
+        margin-left: 10px !important;
+    }
+    #ld_blog_article_comment_entries .comment-set.comment-depth-2 {
+        margin-left: 20px !important;
+    }
+    #ld_blog_article_comment_entries .comment-set.comment-depth-3 {
+        margin-left: 30px !important;
+    }
+    #ld_blog_article_comment_entries .comment-set.comment-depth-4 {
+        margin-left: 40px !important;
+    }
+}
+
+
+/* 保存版の関連記事：旧ブログカードをサムネイルなしの軽い内部リンクへ */
+.archive-related-link {
+    margin: 10px 0 14px !important;
+    padding: 9px 12px !important;
+    background: #f7f7f7 !important;
+    border: 1px solid #e1e3e5 !important;
+    border-radius: 3px !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+.archive-related-link a {
+    color: #264f78 !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+}
+
+/* iframeは自動読込せず、必要な外部コンテンツだけ静的リンクで残す */
+.archive-embed-link {
+    margin: 10px 0 14px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+.archive-embed-link a {
+    color: #365f87 !important;
+    text-decoration: underline !important;
+}
+
+
+/* X / Twitter保存カード：ブログカード型。X表記はロゴ1か所だけ */
+.x-archive-card {
+    width: min(100%, 680px) !important;
+    margin: 18px 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    border: 1px solid #d9dee3 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    color: #202020 !important;
+}
+.x-card-inner {
+    display: flex !important;
+    min-height: 150px !important;
+}
+.x-card-thumb {
+    position: relative !important;
+    display: block !important;
+    flex: 0 0 190px !important;
+    min-height: 150px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, #f4f5f6 0%, #e5e8eb 100%) !important;
+    text-decoration: none !important;
+}
+.x-card-image {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    background: transparent !important;
+}
+.x-card-noimage {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #8b9299 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-decoration: none !important;
+}
+.x-card-body {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 15px 17px 14px !important;
+}
+.x-card-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    margin: 0 0 9px !important;
+}
+.x-card-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 25px !important;
+    width: 25px !important;
+    height: 25px !important;
+    border-radius: 6px !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+.x-card-account {
+    min-width: 0 !important;
+    color: #222222 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+}
+.x-card-meta {
+    margin-top: 2px !important;
+    color: #77808a !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+}
+.x-card-excerpt {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #222222 !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    line-height: 1.7 !important;
+    overflow-wrap: anywhere !important;
+}
+.x-card-open {
+    display: inline-block !important;
+    margin: 0 !important;
+    color: #315f78 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    text-decoration: none !important;
+}
+.x-card-open:hover {
+    text-decoration: underline !important;
+}
+
+@media (max-width: 600px) {
+    .x-archive-card {
+        width: 100% !important;
+        margin: 14px 0 !important;
+    }
+    .x-card-inner {
+        display: block !important;
+        min-height: 0 !important;
+    }
+    .x-card-thumb {
+        width: 100% !important;
+        min-height: 0 !important;
+        aspect-ratio: 16 / 9 !important;
+    }
+    .x-card-body {
+        padding: 14px 15px 15px !important;
+    }
+    .x-card-excerpt {
+        font-size: 13px !important;
+    }
+}
+
+/* ===== CONVERTER COMMENT THREADING END ===== */
