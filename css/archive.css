@@ -1851,3 +1851,53 @@ body {
 }
 
 /* ===== CONVERTER COMMENT THREADING END ===== */
+
+/* GUNDAM LEGACY YOUTUBE CARDS V2 */
+.archive-youtube-card {
+  box-sizing: border-box; width: min(100%, 680px); margin: 14px 0;
+  overflow: hidden; background: #f7f8fa; border: 1px solid #dce0e5;
+  border-radius: 9px;
+}
+.archive-youtube-card > a {
+  display: flex; align-items: center; gap: 14px; padding: 10px;
+  color: #20252b !important; text-decoration: none !important;
+}
+.archive-youtube-card > a:hover,
+.archive-youtube-card > a:focus-visible { background: #edf3f9; }
+.archive-youtube-thumb {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  flex: 0 0 160px; width: 160px; aspect-ratio: 16 / 9;
+  overflow: hidden; background: #e3e7eb; border-radius: 6px;
+}
+.archive-youtube-thumb img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.archive-youtube-thumb img[hidden] { display: none !important; }
+.archive-youtube-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 45px; height: 31px; border-radius: 9px;
+  background: #d92d2d; color: #fff !important; font-size: 17px;
+  font-weight: 700; box-shadow: 0 1px 7px rgba(0,0,0,.25);
+}
+.archive-youtube-details { display: block; min-width: 0; flex: 1; }
+.archive-youtube-title {
+  display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; font-size: 15px; font-weight: 700;
+  color: #20252b; line-height: 1.5; overflow-wrap: anywhere;
+}
+.archive-youtube-channel {
+  display: block; font-size: 12px; color: #646f7a;
+  margin-top: 5px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.archive-youtube-help {
+  display: block; font-size: 12px; color: #315f78;
+  margin-top: 5px;
+}
+@media (max-width: 520px) {
+  .archive-youtube-card > a { gap: 9px; padding: 9px; }
+  .archive-youtube-thumb { flex-basis: 116px; width: 116px; }
+  .archive-youtube-play { width: 36px; height: 26px; font-size: 14px; }
+  .archive-youtube-title { font-size: 13px; }
+  .archive-youtube-channel, .archive-youtube-help { font-size: 11px; }
+}
