@@ -421,3 +421,47 @@
   } else { init(); }
 })();
 /* GUNDAM_LEGACY_CHECK_FOOTER_END */
+
+/* GUNDAM_LEGACY_SITE_INTRO_BEGIN */
+(function () {
+  'use strict';
+  function addSiteIntro() {
+    if (!document.body || document.getElementById('gl-legacy-site-intro')) return;
+    if (!document.getElementById('gl-legacy-site-intro-style')) {
+      var css = document.createElement('style');
+      css.id = 'gl-legacy-site-intro-style';
+      css.textContent =
+        '#gl-legacy-site-intro{' +
+        'box-sizing:border-box;clear:both;display:block;' +
+        'width:calc(100% - 28px);max-width:980px;' +
+        'margin:30px auto 22px;padding:18px 20px;' +
+        'border:1px solid #d9e2ed;border-radius:7px;' +
+        'background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.05);' +
+        'text-align:center;color:#334155;font-size:15px;line-height:1.9;' +
+        'overflow-wrap:anywhere}' +
+        '#gl-legacy-site-intro p{margin:0;padding:0;font-size:inherit;' +
+        'color:inherit;line-height:inherit;text-align:center}' +
+        '#gl-legacy-site-intro p+p{margin-top:4px}' +
+        '@media(max-width:600px){' +
+        '#gl-legacy-site-intro{width:calc(100% - 20px);' +
+        'margin:20px auto 16px;padding:15px 12px;font-size:14px}}';
+      document.head.appendChild(css);
+    }
+    var panel = document.createElement('footer');
+    panel.id = 'gl-legacy-site-intro';
+    panel.setAttribute('aria-label', 'サイト紹介');
+    var line1 = document.createElement('p');
+    line1.textContent = '「GUNDAM.LOG LEGACY」 は　日本最大級のガンダムブログ「GUNDAM.LOG」の過去ログ保管庫です。';
+    var line2 = document.createElement('p');
+    line2.textContent = '楽しんでいただければ幸いです。';
+    panel.appendChild(line1);
+    panel.appendChild(line2);
+    document.body.appendChild(panel);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addSiteIntro, {once:true});
+  } else {
+    addSiteIntro();
+  }
+})();
+/* GUNDAM_LEGACY_SITE_INTRO_END */
