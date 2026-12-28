@@ -55,3 +55,369 @@
     init();
   }
 })();
+;
+/* GUNDAM_LEGACY_RELATED_V1_BEGIN */
+(function () {
+  'use strict';
+  // Existing back-to-top.js is loaded on every archive page. Keep the extra
+  // functionality here so we never have to rewrite thousands of HTML files.
+  var scriptTag = document.currentScript;
+  if (!scriptTag || !scriptTag.src) return;
+  var assetsUrl = new URL('./', scriptTag.src);
+  var homeUrl = new URL('../index.html', assetsUrl).href;
+  var dataUrl = new URL('legacy-related/', assetsUrl);
+
+  function loadScript(href, next) {
+    var s = document.createElement('script');
+    s.src = href;
+    s.async = true;
+    s.onload = function () { if (typeof next === 'function') next(); };
+    s.onerror = function () { /* Keep article readable when data is unavailable. */ };
+    document.head.appendChild(s);
+  }
+
+  function addStyles() {
+    if (document.getElementById('gl-legacy-extra-style')) return;
+    var style = document.createElement('style');
+    style.id = 'gl-legacy-extra-style';
+    style.textContent =
+      '.gl-legacy-home{color:inherit!important;text-decoration:none!important;' +
+      'font-size:inherit;font-weight:inherit;line-height:inherit}' +
+      '.gl-legacy-home:hover{text-decoration:underline!important}' +
+      '.gl-legacy-title-bar{background:#002855;color:#fff;padding:8px 14px;' +
+      'margin:0 0 10px;box-sizing:border-box;text-align:left;font-size:15px}' +
+      '.gl-legacy-pseudo-click{display:block!important;position:absolute!important;' +
+      'left:0;top:0;width:250px;max-width:100%;height:38px;z-index:30;' +
+      'overflow:hidden;text-indent:-9999px;cursor:pointer}' +
+      '.gl-related{margin:22px 0 28px;padding:14px 0 8px;border-top:1px solid #dfe6ed;' +
+      'background:transparent;max-width:100%;box-sizing:border-box;clear:both}' +
+      '.gl-related h3{margin:0 0 12px;font-size:15px!important;' +
+      'font-weight:600;color:#243746;line-height:1.5}' +
+      '.gl-related ol{margin:0;padding:0;list-style:none}' +
+      '.gl-related li{margin:0;padding:8px 2px;border-bottom:1px dotted #d5dee7;' +
+      'font-size:16px!important;line-height:1.7;overflow-wrap:anywhere}' +
+      '.gl-related li:last-child{border-bottom:0}' +
+      '.gl-related a{font-size:16px!important;color:#1765b3!important;' +
+      'text-decoration:none!important;font-weight:normal!important}' +
+      '.gl-related a:hover,.gl-related a:focus-visible{color:#074783!important;' +
+      'text-decoration:underline!important}' +
+      '@media(max-width:600px){.gl-related{margin:18px 0 24px;' +
+      'padding:12px 2px 6px}.gl-related li{padding:9px 1px;' +
+      'font-size:16px!important}.gl-legacy-title-bar{padding:7px 12px}}' +
+      '@media print{.gl-related{display:none}}';
+    document.head.appendChild(style);
+  }
+
+  function homeTitle() {
+    // Real, visible text link; never position an invisible click overlay.
+    if (document.querySelector('[data-gl-title-link="1"]')) return;
+
+    function makeLink() {
+      var a = document.createElement('a');
+      a.href = homeUrl;
+      a.textContent = 'GUNDAM.LOG LEGACY';
+      a.className = 'gl-legacy-home gl-legacy-real-link';
+      a.setAttribute('data-gl-title-link', '1');
+      a.setAttribute('aria-label', 'GUNDAM.LOG LEGACY トップページへ');
+      a.title = 'トップページへ';
+      return a;
+    }
+
+    // 1. If the site title is already real DOM text, link that very element.
+    var selectors = ['.site-title', '.blog-title', '#blog-title',
+      '.site-brand', '#header h1', '.header-title'];
+    for (var i = 0; i < selectors.length; i++) {
+      var elem = document.querySelector(selectors[i]);
+      if (!elem || !/GUNDAM\.LOG/i.test(elem.textContent || '')) continue;
+      if (elem.tagName.toUpperCase() === 'A') {
+        elem.href = homeUrl;
+        elem.classList.add('gl-legacy-home');
+        elem.setAttribute('data-gl-title-link', '1');
+      } else {
+        var link = makeLink(); link.textContent = '';
+        while (elem.firstChild) link.appendChild(elem.firstChild);
+        elem.appendChild(link);
+      }
+      return;
+    }
+
+    // 2. Archived pages draw their title through CSS ::before. Since pseudo-
+    // elements cannot contain anchors, replace only that title pseudo-element
+    // with an equivalent real DOM bar, with the clickable text in place.
+    var owners = [document.body, document.getElementById('wrapper'),
+      document.getElementById('container'), document.getElementById('content'),
+      document.getElementById('main'), document.getElementById('main-inner')];
+    for (var j = 0; j < owners.length; j++) {
+      var owner = owners[j];
+      if (!owner) continue;
+      var pseudo = window.getComputedStyle(owner, '::before');
+      var pseudoContent = (pseudo && pseudo.content) || '';
+      if (!/GUNDAM\.LOG/i.test(pseudoContent)) continue;
+
+      var bar = document.createElement('div');
+      bar.className = 'gl-legacy-real-title-bar';
+      // Preserve the visible bar's layout and typography from the old pseudo.
+      var props = [
+        'backgroundColor', 'backgroundImage', 'backgroundRepeat',
+        'backgroundPosition', 'backgroundSize', 'color', 'fontFamily',
+        'fontSize', 'fontStyle', 'fontWeight', 'lineHeight', 'letterSpacing',
+        'textAlign', 'whiteSpace', 'boxSizing', 'paddingTop', 'paddingRight',
+        'paddingBottom', 'paddingLeft', 'marginTop', 'marginRight',
+        'marginBottom', 'marginLeft', 'borderTop', 'borderRight',
+        'borderBottom', 'borderLeft', 'borderRadius', 'boxShadow',
+        'minHeight', 'maxHeight', 'minWidth', 'maxWidth', 'height', 'width',
+        'display', 'position', 'left', 'right', 'top', 'bottom', 'zIndex'
+      ];
+      props.forEach(function (p) {
+        var v = pseudo[p];
+        if (v && v !== 'auto' && v !== 'normal' && v !== 'none') {
+          try { bar.style[p] = v; } catch (ignore) {}
+        }
+      });
+      // Inline pseudo-elements need an inline substitute, not an extra row.
+      if (pseudo.display === 'inline') {
+        bar.style.display = 'inline-block';
+      } else if (pseudo.display === 'none' || !pseudo.display) {
+        bar.style.display = 'block';
+      }
+
+      var a = makeLink();
+      a.style.setProperty('display', 'inline', 'important');
+      a.style.setProperty('position', 'static', 'important');
+      a.style.setProperty('width', 'auto', 'important');
+      a.style.setProperty('height', 'auto', 'important');
+      a.style.setProperty('text-indent', '0', 'important');
+      a.style.setProperty('color', 'inherit', 'important');
+      a.style.setProperty('background', 'none', 'important');
+      a.style.setProperty('cursor', 'pointer', 'important');
+      a.style.setProperty('pointer-events', 'auto', 'important');
+      bar.appendChild(a);
+
+      // A CSS class suppresses exactly the original decorative title text.
+      var st = document.createElement('style');
+      st.textContent = '.gl-legacy-real-title-owner::before{' +
+        'content:none!important;display:none!important}' +
+        '.gl-legacy-real-title-bar .gl-legacy-real-link{' +
+        'text-decoration:none!important}' +
+        '.gl-legacy-real-title-bar .gl-legacy-real-link:hover{' +
+        'text-decoration:underline!important}';
+      document.head.appendChild(st);
+      owner.classList.add('gl-legacy-real-title-owner');
+      owner.insertBefore(bar, owner.firstChild);
+      return;
+    }
+
+    // 3. Last resort: use a visible linked bar, never a misplaced overlay.
+    var bar = document.createElement('div');
+    bar.className = 'gl-legacy-title-bar';
+    bar.appendChild(makeLink());
+    (document.getElementById('wrapper') || document.body)
+      .insertBefore(bar, (document.getElementById('wrapper') || document.body).firstChild);
+  }
+
+  function buildRelated() {
+    var m = location.pathname.match(/\/archives\/(\d+)\.html$/);
+    if (!m) return; // Only the original article page, not comments/continuations.
+    var articleId = m[1];
+    var article = document.querySelector('article.article');
+    if (!article) return;
+    var navs = article.querySelectorAll('.comment-all-wrap');
+    var nav = null;
+    for (var i = 0; i < navs.length; i++) {
+      if (!navs[i].closest('.comment-xbox')) { nav = navs[i]; break; }
+    }
+    // With 0-10 comments there may be no comment-navigation button; in that
+    // case place the related links immediately after the article body.
+    var insertionPoint = nav || article.querySelector('.article-body');
+    if (!insertionPoint || document.getElementById('gl-related-articles')) return;
+
+    loadScript(new URL('category-map.js', dataUrl).href, function () {
+      var lookup = window.GUNDAM_LEGACY_ARTICLE_CATEGORY || {};
+      var categoryCode = lookup[articleId];
+      if (!categoryCode) return; // Do not guess when category metadata is absent.
+      loadScript(new URL('cats/' + categoryCode + '.js', dataUrl).href, function () {
+        var buckets = window.GUNDAM_LEGACY_CATEGORY_BUCKETS || {};
+        var data = buckets[categoryCode];
+        if (!data || !Array.isArray(data.items)) return;
+        var matches = data.items.filter(function (entry) {
+          return entry[1] !== articleId;
+        });
+        // Fisher-Yates partial shuffle, choosing at most 10 unique links.
+        var count = Math.min(10, matches.length);
+        if (!count) return;
+        for (var k = 0; k < count; k++) {
+          var pick = k + Math.floor(Math.random() * (matches.length - k));
+          var temp = matches[k];
+          matches[k] = matches[pick];
+          matches[pick] = temp;
+        }
+        var section = document.createElement('section');
+        section.id = 'gl-related-articles';
+        section.className = 'gl-related';
+        var h = document.createElement('h3');
+        h.textContent = '同じカテゴリの関連記事';
+        section.appendChild(h);
+        var list = document.createElement('ol');
+        for (var n = 0; n < count; n++) {
+          var row = matches[n]; // [year,id,title]
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          var siteRoots = {
+            '2024':'https://jintatsu.github.io/gundam-archive-2024/',
+            '2025':'https://jintatsu.github.io/archive-test/'
+          };
+          var currentSite = String(row[0]) ===
+            (location.pathname.indexOf('/gundam-archive-2024/') !== -1 ? '2024' :
+             location.pathname.indexOf('/archive-test/') !== -1 ? '2025' : '');
+          if (currentSite) {
+            a.href = new URL('archives/' + row[1] + '.html', homeUrl).href;
+          } else {
+            a.href = siteRoots[String(row[0])] + 'archives/' + row[1] + '.html';
+          }
+          a.textContent = row[2];
+          li.appendChild(a);
+          list.appendChild(li);
+        }
+        section.appendChild(list);
+        insertionPoint.insertAdjacentElement('afterend', section);
+      });
+    });
+  }
+
+  function init() {
+    addStyles();
+    homeTitle();
+    buildRelated();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once:true });
+  } else { init(); }
+})();
+/* GUNDAM_LEGACY_RELATED_V1_END */
+;
+/* GUNDAM_LEGACY_CHECK_FOOTER_BEGIN */
+(function () {
+  'use strict';
+  var script = document.currentScript;
+  if (!script || !script.src) return;
+  var assets = new URL('./', script.src);
+  var home = new URL('../', assets).href;
+  var localYear = "2025";
+  var catalogCodes = ["3659650341c30f", "062e2b52eedcd4"];
+  var siteRoots = {
+    '2024': 'https://jintatsu.github.io/gundam-archive-2024/',
+    '2025': 'https://jintatsu.github.io/archive-test/'
+  };
+
+  function loadCategory(code, done) {
+    var buckets = window.GUNDAM_LEGACY_CATEGORY_BUCKETS || {};
+    if (buckets[code]) { done(); return; }
+    var s = document.createElement('script');
+    s.src = new URL('legacy-related/cats/' + code + '.js', assets).href;
+    s.async = true;
+    s.onload = done;
+    s.onerror = done; // Do not block the article if a catalog is unavailable.
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    // Normal articles, article-continuation pages, split comments and all comments.
+    // Never add check! to the home or monthly archive pages.
+    var m = location.pathname.match(/\/archives\/(\d+)(?:-page-\d+|-comments-(?:all|\d+))?\.html$/i);
+    if (!m || document.getElementById('gl-check-footer')) return;
+    var main = document.getElementById('main-inner') || document.querySelector('main');
+    if (!main) return;
+    var presentId = m[1];
+
+    var style = document.createElement('style');
+    style.id = 'gl-check-footer-style';
+    style.textContent =
+      '#gl-check-footer{clear:both;box-sizing:border-box;width:100%;max-width:100%;' +
+      'margin:30px 0 18px;padding:14px 0 4px;border-top:1px solid #dfe5eb;' +
+      'background:transparent;text-align:left;overflow-wrap:anywhere}' +
+      '#gl-check-footer .gl-check-heading{margin:0 0 10px;padding:7px 12px;' +
+      'font-size:14px!important;line-height:1.5;font-weight:600;color:#002855!important;background:#fff!important;border:0!important;border-radius:3px;display:inline-block!important;width:auto!important;box-sizing:border-box}' +
+      '#gl-check-footer .gl-check-links{margin:0!important;padding:0!important;' +
+      'list-style:none!important}' +
+      '#gl-check-footer .gl-check-links li{margin:0!important;padding:9px 2px!important;' +
+      'border-bottom:1px dashed #dce3e9!important;list-style:none!important;' +
+      'font-size:15px!important;line-height:1.7!important;box-sizing:border-box}' +
+      '#gl-check-footer .gl-check-links li:last-child{border-bottom:0!important}' +
+      '#gl-check-footer .gl-check-links a{color:#164775!important;' +
+      'font-size:15px!important;font-weight:normal!important;' +
+      'text-decoration:none!important;overflow-wrap:anywhere}' +
+      '#gl-check-footer .gl-check-links a:hover,' +
+      '#gl-check-footer .gl-check-links a:focus-visible{' +
+      'color:#0a3560!important;text-decoration:underline!important}' +
+      '@media(max-width:600px){#gl-check-footer{margin:22px 0 14px;padding:12px 0 3px}' +
+      '#gl-check-footer .gl-check-links li{padding:10px 1px!important}}' +
+      '@media print{#gl-check-footer{display:none!important}}';
+    document.head.appendChild(style);
+
+    function render() {
+      if (document.getElementById('gl-check-footer')) return;
+      var buckets = window.GUNDAM_LEGACY_CATEGORY_BUCKETS || {};
+      var rows = [];
+      var seen = {};
+      for (var i = 0; i < catalogCodes.length; i++) {
+        var data = buckets[catalogCodes[i]];
+        if (!data || !Array.isArray(data.items)) continue;
+        for (var j = 0; j < data.items.length; j++) {
+          var row = data.items[j]; // [year, article ID, title]
+          if (!row || row.length < 3) continue;
+          var yr = String(row[0]);
+          var id = String(row[1]);
+          var title = String(row[2] || '').trim();
+          var key = yr + '/' + id;
+          if (!title || (yr === localYear && id === presentId) || seen[key]) continue;
+          if (!siteRoots[yr] || !/^\d+$/.test(id)) continue;
+          seen[key] = true;
+          rows.push([yr, id, title]);
+        }
+      }
+      if (!rows.length) { style.remove(); return; }
+      var count = Math.min(6, rows.length);
+      // Fisher–Yates selection without replacing items.
+      for (var k = 0; k < count; k++) {
+        var swap = k + Math.floor(Math.random() * (rows.length - k));
+        var tmp = rows[k]; rows[k] = rows[swap]; rows[swap] = tmp;
+      }
+      var section = document.createElement('section');
+      section.id = 'gl-check-footer';
+      section.setAttribute('aria-label', 'おすすめ記事');
+      var heading = document.createElement('h2');
+      heading.className = 'gl-check-heading';
+      heading.textContent = ''; heading.style.setProperty('display', 'none', 'important');
+      section.appendChild(heading);
+      var ul = document.createElement('ul');
+      ul.className = 'gl-check-links';
+      for (var n = 0; n < count; n++) {
+        var item = rows[n];
+        var a = document.createElement('a');
+        var prefix = item[0] === localYear ? home : siteRoots[item[0]];
+        a.href = new URL('archives/' + item[1] + '.html', prefix).href;
+        a.textContent = item[2];
+        var li = document.createElement('li');
+        li.appendChild(a);
+        ul.appendChild(li);
+      }
+      section.appendChild(ul);
+      var whiteCard = main.querySelector('.article-inner');
+      if (!whiteCard) return;
+      whiteCard.appendChild(section); // Inside the white article/comment box.
+    }
+
+    if (!catalogCodes.length) return;
+    var outstanding = catalogCodes.length;
+    for (var c = 0; c < catalogCodes.length; c++) {
+      loadCategory(catalogCodes[c], function () {
+        outstanding -= 1;
+        if (outstanding === 0) render();
+      });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, {once:true});
+  } else { init(); }
+})();
+/* GUNDAM_LEGACY_CHECK_FOOTER_END */
