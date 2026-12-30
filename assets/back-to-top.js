@@ -465,3 +465,200 @@
   }
 })();
 /* GUNDAM_LEGACY_SITE_INTRO_END */
+
+/* GUNDAM_LEGACY_REUSE_NOTICE_BEGIN */
+(function () {
+  'use strict';
+  function installReuseNotice() {
+    if (!document.body || document.getElementById('gl-legacy-reuse-note')) return;
+    var parent = document.getElementById('gl-legacy-site-intro') || document.body;
+    var p = document.createElement('p');
+    p.id = 'gl-legacy-reuse-note';
+    p.style.cssText = 'margin:7px 0 0;padding:0 4px;text-align:center;line-height:1.7;font-size:12px;color:#64748b;overflow-wrap:anywhere';
+    p.appendChild(document.createTextNode('無断でのサイト丸ごとの複製・再配布はご遠慮ください。各コンテンツの権利は、それぞれの権利者に帰属します。 '));
+    var a = document.createElement('a');
+    a.textContent = '利用・転載について';
+    a.href = 'https://jintatsu.github.io/archive-test/reuse-policy.html';
+    a.style.cssText = 'color:#315981;text-decoration:underline';
+    p.appendChild(a);
+    parent.appendChild(p);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installReuseNotice, {once:true});
+  } else {
+    installReuseNotice();
+  }
+})();
+/* GUNDAM_LEGACY_REUSE_NOTICE_END */
+
+/* GUNDAM_LEGACY_MIRROR_NOTICE_BEGIN */
+(function () {
+  'use strict';
+  // Deterrent only: JavaScript cannot prevent copying public files.
+  var expectedRepo = 'archive-test';
+  var legitHost = 'jintatsu.github.io';
+  var host = (location.hostname || '').toLowerCase();
+  if (location.protocol === 'file:' || host === 'localhost' ||
+      host === '127.0.0.1' || host === '[::1]' || host === '::1') return;
+  if (host === legitHost &&
+      (location.pathname === '/' + expectedRepo ||
+       location.pathname.indexOf('/' + expectedRepo + '/') === 0)) return;
+  function warn() {
+    if (!document.body || document.getElementById('gl-legacy-mirror-warning')) return;
+    var box = document.createElement('div');
+    box.id = 'gl-legacy-mirror-warning';
+    box.style.cssText = 'background:#fff3d4;color:#5a4100;border:2px solid #d69c32;padding:12px 14px;text-align:center;font-size:14px;line-height:1.7;position:relative;z-index:9999';
+    box.appendChild(document.createTextNode('このページはGUNDAM.LOG LEGACYの正規公開先ではない可能性があります。正規版：'));
+    var a = document.createElement('a');
+    a.href = 'https://jintatsu.github.io/' + expectedRepo + '/';
+    a.textContent = 'GUNDAM.LOG LEGACY';
+    a.style.cssText = 'color:#164f8b;font-weight:bold;text-decoration:underline';
+    box.appendChild(a);
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', warn, {once:true});
+  } else { warn(); }
+})();
+/* GUNDAM_LEGACY_MIRROR_NOTICE_END */
+
+/* GUNDAM_LEGACY_COPYRIGHT_NOTICE_BEGIN */
+(function () {
+  'use strict';
+  function installCopyrightNotice() {
+    if (!document.body || document.getElementById('gl-legacy-copyright-notice')) return;
+    var parent = document.getElementById('gl-legacy-site-intro') || document.body;
+    var box = document.createElement('section');
+    box.id = 'gl-legacy-copyright-notice';
+    box.setAttribute('aria-label', '著作権について');
+    box.style.cssText = 'box-sizing:border-box;width:100%;max-width:980px;margin:14px auto 0;padding:12px 6px 0;border-top:1px solid #d9e2ed;text-align:center;color:#475569;font-size:13px;line-height:1.85;overflow-wrap:anywhere';
+    var heading = document.createElement('h2');
+    heading.textContent = '著作権について';
+    heading.style.cssText = 'margin:0 0 6px;font-size:14px;line-height:1.6;font-weight:600;text-align:center;color:#002855';
+    box.appendChild(heading);
+    var lines = [
+      'GUNDAM.LOG LEGACYは、GUNDAM.LOGの過去記事・コメントを保存するためのアーカイブです。第三者の著作権その他の権利を侵害する意図はありません。',
+      '掲載する文章・画像・動画・名称等の権利は、それぞれの権利者に帰属します。権利に関するご指摘を受けた場合は内容を確認し、必要に応じて修正・削除などの対応を行います。'
+    ];
+    lines.forEach(function (line) {
+      var p = document.createElement('p');
+      p.textContent = line;
+      p.style.cssText = 'margin:4px 0 0;padding:0;font-size:inherit;line-height:inherit;text-align:center;color:inherit';
+      box.appendChild(p);
+    });
+    parent.appendChild(box);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installCopyrightNotice, {once:true});
+  } else {
+    installCopyrightNotice();
+  }
+})();
+/* GUNDAM_LEGACY_COPYRIGHT_NOTICE_END */
+
+/* GL_SOURCE_HIDE_COPY_GUARD_BEGIN v1 */
+(function () {
+  'use strict';
+  function initSourceAndCopyGuard() {
+    if (!document.body || document.documentElement.hasAttribute('data-gl-source-guard')) return;
+    document.documentElement.setAttribute('data-gl-source-guard', 'v1');
+
+    var style = document.createElement('style');
+    style.textContent =
+      '.gl-hidden-source-credit{display:none!important}' +
+      ' .article-body-inner,.article-body-more,.article-body .res_body,.article-body .t_b{' +
+      '-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}' +
+      ' @media print{.article-body-inner,.article-body-more,.article-body .res_body,.article-body .t_b{' +
+      '-webkit-user-select:text!important;user-select:text!important}}';
+    document.head.appendChild(style);
+
+    var allBodies = document.querySelectorAll('.article-body-inner,.article-body-more');
+    function compact(s) { return (s || '').replace(/\u00a0/g, ' ').replace(/[\t\r\n　 ]+/g, ' ').trim(); }
+    var urlRE = /https?\s*:\s*\/\s*\/[^\s<>"'\u3000]+/gi;
+    var forumRE = /(?:2chan\.net|2ch\.(?:net|sc)|5ch\.net|open2ch\.net)/i;
+    var creditStartRE = /^(?:・\s*)?(?:引用元|引用先|引用\s*[:：]|出典\s*[:：]?|参照元|転載元|元スレ|おーぷん[２2]ちゃんねるより|[２2]ちゃんねるより)/i;
+
+    function isSourceOnly(node) {
+      if (!node || node.nodeType !== 1) return false;
+      var t = compact(node.textContent || '');
+      if (!t || t.length > 450) return false;
+      urlRE.lastIndex = 0;
+      var urls = t.match(urlRE);
+      if (!urls || urls.length > 4) return false;
+      var rest = compact(t.replace(urlRE, ' '));
+      // A dedicated citation footer, never arbitrary prose or discussion links.
+      rest = rest.replace(/^(?:・\s*)?(?:引用元|引用先|引用|出典|参照元|転載元|元スレ)\s*[:：]?\s*/i, '');
+      rest = rest.replace(/^(?:おーぷん[２2]ちゃんねる|[２2]ちゃんねる|[５5]ちゃんねる)\s*より\s*/i, '');
+      rest = rest.replace(/\s*より\s*$/i, '');
+      rest = rest.replace(/[\s\u3000・:：,，。．\(\)（）\[\]「」『』\-―—|]+/g, '');
+      if (rest) return false;
+      // Link-only notes are removed only when posted as right-aligned forum credits.
+      var original = compact(node.textContent || '');
+      var labeled = creditStartRE.test(original);
+      var right = node.matches('div[align="right"],div[style*="text-align: right"],div[style*="text-align:right"]');
+      var inRight = !!node.closest('div[align="right"],div[style*="text-align: right"],div[style*="text-align:right"]');
+      return labeled || ((right || inRight) && urls.every(function (u) { return forumRE.test(u); }));
+    }
+
+    function shouldConsiderText(s) {
+      return /引用元|引用\s*[:：]|転載元|参照元|元スレ|おーぷん[２2]ちゃんねるより|https?\s*:\s*\/\s*\//i.test(s || '');
+    }
+    function hideSourceBlock(leaf, root) {
+      var cur = leaf.parentElement;
+      var chosen = null;
+      var depth = 0;
+      while (cur && cur !== root && depth < 12) {
+        if (cur.matches && cur.matches('div,span,p,small') && isSourceOnly(cur)) {
+          chosen = cur;
+        }
+        cur = cur.parentElement;
+        depth++;
+      }
+      if (chosen) {
+        chosen.classList.add('gl-hidden-source-credit');
+        chosen.setAttribute('aria-hidden', 'true');
+        // Hide adjacent purely decorative line breaks without touching article content.
+        var sibling = chosen.nextSibling;
+        var trimCount = 0;
+        while (sibling && trimCount < 2 && sibling.nodeType === 1 && sibling.tagName === 'BR') {
+          var next = sibling.nextSibling;
+          sibling.classList.add('gl-hidden-source-credit');
+          sibling = next;
+          trimCount++;
+        }
+      }
+    }
+    Array.prototype.forEach.call(allBodies, function (root) {
+      // Avoid walking nested article areas twice.
+      if (root.parentElement && root.parentElement.closest('.article-body-inner,.article-body-more')) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var matches = [];
+      while (walker.nextNode()) {
+        if (shouldConsiderText(walker.currentNode.nodeValue)) matches.push(walker.currentNode);
+      }
+      matches.forEach(function (node) { hideSourceBlock(node, root); });
+    });
+
+    function isArticleBodyTarget(target) {
+      return target && target.nodeType === 1 && !!target.closest('.article-body-inner,.article-body-more');
+    }
+    document.addEventListener('contextmenu', function (event) {
+      if (isArticleBodyTarget(event.target)) event.preventDefault();
+    }, true);
+    document.addEventListener('dragstart', function (event) {
+      if (isArticleBodyTarget(event.target)) event.preventDefault();
+    }, true);
+    document.addEventListener('copy', function (event) {
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.anchorNode) return;
+      var base = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+      if (isArticleBodyTarget(base)) event.preventDefault();
+    }, true);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSourceAndCopyGuard, {once: true});
+  } else {
+    initSourceAndCopyGuard();
+  }
+})();
+/* GL_SOURCE_HIDE_COPY_GUARD_END v1 */
