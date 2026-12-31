@@ -522,39 +522,7 @@
 })();
 /* GUNDAM_LEGACY_MIRROR_NOTICE_END */
 
-/* GUNDAM_LEGACY_COPYRIGHT_NOTICE_BEGIN */
-(function () {
-  'use strict';
-  function installCopyrightNotice() {
-    if (!document.body || document.getElementById('gl-legacy-copyright-notice')) return;
-    var parent = document.getElementById('gl-legacy-site-intro') || document.body;
-    var box = document.createElement('section');
-    box.id = 'gl-legacy-copyright-notice';
-    box.setAttribute('aria-label', '著作権について');
-    box.style.cssText = 'box-sizing:border-box;width:100%;max-width:980px;margin:14px auto 0;padding:12px 6px 0;border-top:1px solid #d9e2ed;text-align:center;color:#475569;font-size:13px;line-height:1.85;overflow-wrap:anywhere';
-    var heading = document.createElement('h2');
-    heading.textContent = '著作権について';
-    heading.style.cssText = 'margin:0 0 6px;font-size:14px;line-height:1.6;font-weight:600;text-align:center;color:#002855';
-    box.appendChild(heading);
-    var lines = [
-      'GUNDAM.LOG LEGACYは、GUNDAM.LOGの過去記事・コメントを保存するためのアーカイブです。第三者の著作権その他の権利を侵害する意図はありません。',
-      '掲載する文章・画像・動画・名称等の権利は、それぞれの権利者に帰属します。権利に関するご指摘を受けた場合は内容を確認し、必要に応じて修正・削除などの対応を行います。'
-    ];
-    lines.forEach(function (line) {
-      var p = document.createElement('p');
-      p.textContent = line;
-      p.style.cssText = 'margin:4px 0 0;padding:0;font-size:inherit;line-height:inherit;text-align:center;color:inherit';
-      box.appendChild(p);
-    });
-    parent.appendChild(box);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', installCopyrightNotice, {once:true});
-  } else {
-    installCopyrightNotice();
-  }
-})();
-/* GUNDAM_LEGACY_COPYRIGHT_NOTICE_END */
+
 
 /* GL_SOURCE_HIDE_COPY_GUARD_BEGIN v1 */
 (function () {
@@ -662,3 +630,97 @@
   }
 })();
 /* GL_SOURCE_HIDE_COPY_GUARD_END v1 */
+/* GL_LEGACY_SPACING_2027_V1_BEGIN */
+(function () {
+  'use strict';
+  function install() {
+    if (document.getElementById('gl-legacy-spacing-2027')) return;
+    var style = document.createElement('style');
+    style.id = 'gl-legacy-spacing-2027';
+    style.textContent =
+      /* Only the nav immediately following an article body; not comment-list navs. */
+      '.article .article-body + .comment-all-wrap{' +
+      'margin-top:3px!important;margin-bottom:12px!important}' +
+      '.article-body .gl-first-response-body{' +
+      'margin-bottom:0!important;padding-bottom:0!important}' +
+      '.article-body .gl-second-response-head{' +
+      'margin-top:0!important;padding-top:0!important}' +
+      '.article-body .gl-last-response-body{' +
+      'margin-bottom:0!important;padding-bottom:0!important}';
+    document.head.appendChild(style);
+
+    // Cut only trailing decorative BRs, not text, content images or meaningful breaks.
+    function cleanTrailingBreaks(el) {
+      if (!el || el.nodeType !== 1) return;
+      var loops = 0;
+      while (loops++ < 45) {
+        var tail = el.lastChild;
+        while (tail && tail.nodeType === 3 && !tail.nodeValue.trim()) {
+          tail = tail.previousSibling;
+        }
+        if (!tail) return;
+        if (tail.nodeType === 1 && tail.tagName === 'BR') {
+          tail.remove();
+          continue;
+        }
+        if (tail.nodeType === 1 &&
+            /^(?:SPAN|B|STRONG|EM|I|FONT|SMALL|U)$/.test(tail.tagName)) {
+          var before = tail.querySelectorAll('br').length;
+          cleanTrailingBreaks(tail);
+          if (before === 0 || tail.querySelectorAll('br').length === before) return;
+          // The nested inline element still contains actual text or media.
+          return;
+        }
+        return;
+      }
+    }
+    function isBlankSpacer(node) {
+      if (!node || node.nodeType !== 1) return false;
+      if (node.tagName === 'BR') return true;
+      if (!/^(?:DIV|P|SPAN)$/.test(node.tagName)) return false;
+      if ((node.textContent || '').trim()) return false;
+      if (node.querySelector('img,video,iframe,svg,table,hr,input,canvas')) return false;
+      return true;
+    }
+    function trimBetween(a, b) {
+      if (!a || !b || a.parentNode !== b.parentNode) return;
+      var n = a.nextSibling;
+      while (n && n !== b) {
+        var next = n.nextSibling;
+        if (isBlankSpacer(n)) n.remove();
+        else if (n.nodeType !== 3 || n.nodeValue.trim()) return;
+        n = next;
+      }
+    }
+
+    var bodies = document.querySelectorAll('.article .article-body');
+    Array.prototype.forEach.call(bodies, function (articleBody) {
+      var root = articleBody.querySelector('.article-body-inner,.article-body-more');
+      if (!root) return;
+      var heads = root.querySelectorAll('.t_h,.res_name');
+      var responses = root.querySelectorAll('.t_b,.res_body');
+      if (!responses.length) return;
+      var last = responses[responses.length - 1];
+      // Keep the last-response adjustment on pages with a direct comment-only link.
+      if (articleBody.nextElementSibling &&
+          articleBody.nextElementSibling.classList.contains('comment-all-wrap')) {
+        last.classList.add('gl-last-response-body');
+        cleanTrailingBreaks(last);
+        cleanTrailingBreaks(root);
+      }
+      if (heads.length < 2) return;
+      var first = responses[0];
+      var secondHead = heads[1];
+      // Protect against unusual article markup: first response must precede head 2.
+      if (!(first.compareDocumentPosition(secondHead) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      first.classList.add('gl-first-response-body');
+      secondHead.classList.add('gl-second-response-head');
+      cleanTrailingBreaks(first);
+      trimBetween(first, secondHead);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', install, {once:true});
+  } else { install(); }
+})();
+/* GL_LEGACY_SPACING_2027_V1_END */
